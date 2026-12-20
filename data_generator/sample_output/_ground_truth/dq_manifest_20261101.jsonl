@@ -1,0 +1,3 @@
+{"entity": "targets", "dt": "2026-11-01", "key": "TGT-202611-REP0003-P0001", "defect": "duplicate", "field": null}
+{"entity": "targets", "dt": "2026-11-01", "key": "TGT-202611-REP0005-P0001", "defect": "unknown_rep_id", "field": "rep_id"}
+{"entity": "order_events", "dt": "2026-11-01", "key": "EVT-dc8abe6033f7", "defect": "duplicate", "field": null}

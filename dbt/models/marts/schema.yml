@@ -1,0 +1,133 @@
+version: 2
+
+models:
+  - name: dim_product
+    description: Pharmaceutical product dimension table.
+    columns:
+      - name: product_id
+        description: Primary key for products.
+        tests:
+          - unique
+          - not_null
+      - name: currency
+        description: Reporting currency code.
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['INR']
+
+  - name: dim_rep
+    description: Sales representative dimension table.
+    columns:
+      - name: rep_id
+        description: Primary key for sales representatives.
+        tests:
+          - unique
+          - not_null
+      - name: status
+        description: Representative employment or active status.
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['ACTIVE', 'INACTIVE']
+              config:
+                severity: warn
+
+  - name: dim_territory
+    description: Sales territory dimension table.
+    columns:
+      - name: territory_id
+        description: Primary key for territories.
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_date
+    description: Calendar dimension table.
+    columns:
+      - name: date_key
+        description: Primary key date identifier.
+        tests:
+          - unique
+          - not_null
+
+  - name: fact_sales
+    description: Incremental sales transaction fact table.
+    columns:
+      - name: transaction_id
+        description: Primary key for sales transactions.
+        tests:
+          - unique
+          - not_null
+      - name: product_id
+        description: Foreign key referencing dim_product.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_product')
+                field: product_id
+      - name: rep_id
+        description: Foreign key referencing dim_rep.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_rep')
+                field: rep_id
+      - name: territory_id
+        description: Foreign key referencing dim_territory.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_territory')
+                field: territory_id
+      - name: date_key
+        description: Foreign key referencing dim_date.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: customer_type
+        description: Healthcare customer segment.
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Hospital', 'Pharmacy', 'Distributor', 'Clinic']
+      - name: currency
+        description: Transaction currency code.
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['INR']
+
+  - name: int_rep_attainment
+    description: Monthly sales attainment against targets per representative.
+    columns:
+      - name: rep_id
+        description: Sales representative identifier.
+        tests:
+          - not_null
+      - name: sales_month
+        description: Normalized month start date for attainment calculation.
+        tests:
+          - not_null
+
+  - name: fct_rep_incentives
+    description: Slab-based rep incentive payout mart.
+    columns:
+      - name: rep_id
+        description: Sales representative identifier.
+        tests:
+          - not_null
+      - name: sales_month
+        description: Normalized month start date for payout calculation.
+        tests:
+          - not_null

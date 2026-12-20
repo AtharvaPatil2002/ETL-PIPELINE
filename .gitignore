@@ -1,0 +1,21 @@
+
+# Python 
+.venv-dbt/
+.coverage
+__pycache__/
+*.py[cod]
+
+# Terraform
+infra/.terraform/
+infra/*.tfstate
+infra/*.tfstate.*
+infra/.terraform.lock.hcl
+
+# dbt 
+dbt/target/
+dbt/logs/
+dbt/seed_debug.log
+dbt/check_enums.sql
+out/
+out_run_02/
+*.bak

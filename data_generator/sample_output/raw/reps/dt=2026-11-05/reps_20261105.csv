@@ -1,0 +1,6 @@
+rep_id,rep_name,email,hire_date,territory_id,manager_id,status
+REP0001,Aryan Maharaj,aryan.maharaj1@examplepharma.in,2021-01-12,T004,,ACTIVE
+REP0002,Liam Chaudry,liam.chaudry2@examplepharma.in,2024-09-15,T001,,ACTIVE
+REP0003,Pahal Balay,pahal.balay3@examplepharma.in,2019-03-16,T009,,ACTIVE
+REP0004,Tejas Kaul,tejas.kaul4@examplepharma.in,2023-04-02,T008,REP0001,ACTIVE
+REP0005,Rushil Saini,rushil.saini5@examplepharma.in,2020-10-28,T005,REP0003,ACTIVE

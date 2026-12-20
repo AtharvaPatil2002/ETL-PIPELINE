@@ -1,0 +1,6 @@
+{"entity": "reps", "dt": "2026-11-04", "key": "REP0005", "defect": "null_field", "field": "territory_id"}
+{"entity": "transactions", "dt": "2026-11-04", "key": "TXN2026110404022B3C", "defect": "bad_date", "field": "transaction_date"}
+{"entity": "transactions", "dt": "2026-11-04", "key": "TXN202611041901EF87", "defect": "negative_value", "field": "quantity"}
+{"entity": "transactions", "dt": "2026-11-04", "key": "TXN20261104277B0667", "defect": "bad_date", "field": "transaction_date"}
+{"entity": "order_events", "dt": "2026-11-04", "key": "EVT-bcd4cf8a368e", "defect": "bad_date", "field": "event_ts"}
+{"entity": "order_events", "dt": "2026-11-04", "key": "EVT-efb3b1d81887", "defect": "bad_date", "field": "event_ts"}

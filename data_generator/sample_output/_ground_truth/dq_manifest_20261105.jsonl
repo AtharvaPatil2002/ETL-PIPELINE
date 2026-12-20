@@ -1,0 +1,6 @@
+{"entity": "transactions", "dt": "2026-11-05", "key": "TXN20261105E4AA786D", "defect": "bad_date", "field": "transaction_date"}
+{"entity": "transactions", "dt": "2026-11-05", "key": "TXN2026110506969D48", "defect": "unknown_rep_id", "field": "rep_id"}
+{"entity": "order_events", "dt": "2026-11-05", "key": "EVT-30384c7d9313", "defect": "null_field", "field": "order_id"}
+{"entity": "order_events", "dt": "2026-11-05", "key": "EVT-6ab11da466fe", "defect": "unknown_rep_id", "field": "rep_id"}
+{"entity": "order_events", "dt": "2026-11-05", "key": "EVT-f704c7a2f280", "defect": "unknown_rep_id", "field": "rep_id"}
+{"entity": "order_events", "dt": "2026-11-05", "key": "EVT-44e234ec5264", "defect": "bad_date", "field": "event_ts"}

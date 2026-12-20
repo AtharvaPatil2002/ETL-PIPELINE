@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: pharma_raw
+    database: awsdatacatalog
+    schema: pharma_data_44_curated
+    tables:
+      - name: products
+      - name: reps
+      - name: territories
+      - name: targets
+      - name: transactions

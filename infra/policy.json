@@ -1,0 +1,91 @@
+{
+	"Version": "2012-10-17",
+	"Statement": [
+		{
+			"Sid": "S3LakeAndNotifications",
+			"Effect": "Allow",
+			"Action": "s3:*",
+			"Resource": "*"
+		},
+		{
+			"Sid": "SQSValidatorDLQ",
+			"Effect": "Allow",
+			"Action": "sqs:*",
+			"Resource": "*"
+		},
+		{
+			"Sid": "LambdaValidator",
+			"Effect": "Allow",
+			"Action": "lambda:*",
+			"Resource": "*"
+		},
+		{
+			"Sid": "EventBridgeRulesAndTargets",
+			"Effect": "Allow",
+			"Action": "events:*",
+			"Resource": "*"
+		},
+		{
+			"Sid": "CloudWatchLogsValidator",
+			"Effect": "Allow",
+			"Action": "logs:*",
+			"Resource": "*"
+		},
+		{
+			"Sid": "IAMRoleAndPolicyManagement",
+			"Effect": "Allow",
+			"Action": [
+				"iam:CreateRole",
+				"iam:DeleteRole",
+				"iam:GetRole",
+				"iam:ListInstanceProfilesForRole",
+				"iam:PutRolePolicy",
+				"iam:DeleteRolePolicy",
+				"iam:GetRolePolicy",
+				"iam:ListRolePolicies",
+				"iam:ListAttachedRolePolicies",
+				"iam:TagRole",
+				"iam:UntagRole"
+			],
+			"Resource": "*"
+		},
+		{
+			"Sid": "PassRolesToServices",
+			"Effect": "Allow",
+			"Action": "iam:PassRole",
+			"Resource": [
+				"arn:aws:iam::871728574026:role/pharma-data-44-validator-role",
+				"arn:aws:iam::871728574026:role/pharma-data-44-glue-role"
+			],
+			"Condition": {
+				"StringEquals": {
+					"iam:PassedToService": [
+						"lambda.amazonaws.com",
+						"glue.amazonaws.com"
+					]
+				}
+			}
+		},
+		{
+			"Sid": "GlueCatalogAndETL",
+			"Effect": "Allow",
+			"Action": [
+				"glue:CreateDatabase",
+				"glue:GetDatabase",
+				"glue:DeleteDatabase",
+				"glue:CreateJob",
+				"glue:GetJob",
+				"glue:UpdateJob",
+				"glue:DeleteJob",
+				"glue:CreateCrawler",
+				"glue:GetCrawler",
+				"glue:UpdateCrawler",
+				"glue:DeleteCrawler",
+				"glue:GetTags",
+				"glue:TagResource",
+				"glue:UntagResource"
+			],
+			"Resource": "*"
+		}
+	]
+}

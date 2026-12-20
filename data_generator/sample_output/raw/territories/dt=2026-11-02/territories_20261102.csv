@@ -1,0 +1,17 @@
+territory_id,territory_name,zone
+T001,Mumbai West,West
+T002,Mumbai Central,West
+T003,Pune,West
+T004,Ahmedabad,West
+T005,Nagpur,West
+T006,Delhi North,North
+T007,Delhi South,North
+T008,Gurugram,North
+T009,Lucknow,North
+T010,Chandigarh,North
+T011,Bengaluru,South
+T012,Chennai,South
+T013,Hyderabad,South
+T014,Kochi,South
+T015,Kolkata,East
+T016,Bhubaneswar,East

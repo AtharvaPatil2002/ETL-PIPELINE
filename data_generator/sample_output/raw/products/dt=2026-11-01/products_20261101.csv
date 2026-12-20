@@ -1,0 +1,16 @@
+product_id,product_name,therapeutic_area,list_price,currency
+P0001,Cardivex 10mg,Cardiology,142.5,INR
+P0002,Lipidex 20,Cardiology,96.0,INR
+P0003,Glucotrol-M 500,Diabetes,78.25,INR
+P0004,Thyronorm 50,Endocrine,64.0,INR
+P0005,Respiralin Inhaler,Respiratory,310.0,INR
+P0006,Neurovia 75,Neurology,188.0,INR
+P0007,Psychotex 25,CNS,127.05,INR
+P0008,Oncoreg 250,Oncology,2450.0,INR
+P0009,Gastrozen 40,Gastro,58.0,INR
+P0010,Painaway SR,Pain,72.5,INR
+P0011,Dermacalm Cream,Dermatology,134.0,INR
+P0012,Immunoguard 20,Immunology,890.0,INR
+P0013,Antibix 500,Infectious Disease,165.0,INR
+P0014,Osteofix 70,Orthopedics,210.0,INR
+P0015,Hemoboost Fe,Hematology,99.0,INR
