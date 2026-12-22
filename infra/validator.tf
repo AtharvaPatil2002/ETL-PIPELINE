@@ -31,7 +31,7 @@ resource "aws_sqs_queue_policy" "validator_dlq" {
   })
 }
 
-# Least-privilege IAM role for the validator Lambda
+# Least-privilege IAM role for the validator Lambda (raw/* validation + Athena DQ gate)
 resource "aws_iam_role" "validator" {
   name = "${var.project_prefix}-validator-role"
 
@@ -71,8 +71,36 @@ resource "aws_iam_role_policy" "validator" {
         Resource = [
           "${aws_s3_bucket.lake["raw"].arn}/validated/*",
           "${aws_s3_bucket.lake["raw"].arn}/quarantine/*",
-          "${aws_s3_bucket.lake["raw"].arn}/_logs/validation/*"
+          "${aws_s3_bucket.lake["raw"].arn}/_logs/validation/*",
+          "${aws_s3_bucket.lake["raw"].arn}/_athena_results/dq_checks/*"
         ]
+      },
+      {
+        Effect = "Allow"
+        Action = [
+          "s3:GetBucketLocation",
+          "s3:ListBucket"
+        ]
+        Resource = aws_s3_bucket.lake["raw"].arn
+      },
+      {
+        Effect = "Allow"
+        Action = [
+          "athena:StartQueryExecution",
+          "athena:GetQueryExecution",
+          "athena:GetQueryResults",
+          "athena:StopQueryExecution"
+        ]
+        Resource = "*"
+      },
+      {
+        Effect = "Allow"
+        Action = [
+          "glue:GetDatabase",
+          "glue:GetTable",
+          "glue:GetPartitions"
+        ]
+        Resource = "*"
       }
     ]
   })
@@ -90,12 +118,16 @@ resource "aws_lambda_function" "validator" {
   runtime          = "python3.12"
   filename         = data.archive_file.validator.output_path
   source_code_hash = data.archive_file.validator.output_base64sha256
-  timeout          = 30
+  timeout          = 60
   memory_size      = 256
 
   environment {
     variables = {
       MAX_BAD_ROW_PCT = "5"
+      DQ_DATABASE     = aws_glue_catalog_database.curated.name
+      DQ_TABLE        = "transactions"
+      DQ_BUCKET       = aws_s3_bucket.lake["raw"].id
+      DQ_MIN_ROWS     = "1"
     }
   }
 
@@ -124,9 +156,9 @@ resource "aws_cloudwatch_event_target" "validator" {
   rule = aws_cloudwatch_event_rule.raw_created.name
   arn  = aws_lambda_function.validator.arn
   retry_policy {
-  maximum_retry_attempts       = 3
-  maximum_event_age_in_seconds = 3600
-}
+    maximum_retry_attempts       = 3
+    maximum_event_age_in_seconds = 3600
+  }
   dead_letter_config { arn = aws_sqs_queue.validator_dlq.arn }
 }
 

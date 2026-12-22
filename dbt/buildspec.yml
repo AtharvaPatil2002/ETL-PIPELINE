@@ -1,0 +1,29 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      python: 3.11
+    commands:
+      - python -m pip install --upgrade pip
+      - pip install dbt-athena==1.11.3
+  pre_build:
+    commands:
+      - cd dbt
+      - mkdir -p ~/.dbt
+      - |
+        cat << 'EOF' > ~/.dbt/profiles.yml
+        pharma_sales_dbt:
+          target: dev
+          outputs:
+            dev:
+              type: athena
+              s3_staging_dir: s3://pharma-data-44-raw/_athena_results/
+              region_name: us-east-1
+              schema: pharma_data_44_curated_staging
+              database: awsdatacatalog
+              threads: 4
+        EOF
+  build:
+    commands:
+      - dbt build --no-partial-parse
