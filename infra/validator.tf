@@ -61,9 +61,13 @@ resource "aws_iam_role_policy" "validator" {
         Resource = "${aws_cloudwatch_log_group.validator.arn}:*"
       },
       {
-        Effect   = "Allow"
-        Action   = ["s3:GetObject"]
-        Resource = "${aws_s3_bucket.lake["raw"].arn}/raw/*"
+        Effect = "Allow"
+        Action = ["s3:GetObject"]
+        Resource = [
+          "${aws_s3_bucket.lake["raw"].arn}/raw/*",
+          "${aws_s3_bucket.lake["raw"].arn}/curated/*",
+          "${aws_s3_bucket.lake["raw"].arn}/_athena_results/dq_checks/*"
+        ]
       },
       {
         Effect = "Allow"

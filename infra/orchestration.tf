@@ -70,13 +70,18 @@ resource "aws_iam_role_policy" "codebuild_dbt_policy" {
         Action = [
           "glue:GetDatabase",
           "glue:GetDatabases",
+          "glue:CreateDatabase",
           "glue:GetTable",
           "glue:GetTables",
+          "glue:GetTableVersion",
+          "glue:GetTableVersions",
           "glue:GetPartition",
           "glue:GetPartitions",
           "glue:CreateTable",
           "glue:UpdateTable",
-          "glue:BatchCreatePartition"
+          "glue:DeleteTable",
+          "glue:BatchCreatePartition",
+          "glue:DeletePartition"
         ]
         Resource = "*"
       },
