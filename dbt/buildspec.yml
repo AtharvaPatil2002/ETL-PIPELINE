@@ -13,7 +13,7 @@ phases:
       - mkdir -p ~/.dbt
       - |
         cat << 'EOF' > ~/.dbt/profiles.yml
-        pharma_sales_dbt:
+        pharma_athena:
           target: dev
           outputs:
             dev:
