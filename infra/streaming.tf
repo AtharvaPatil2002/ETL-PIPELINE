@@ -237,9 +237,9 @@ resource "aws_lambda_function" "payout_consumer" {
 
   environment {
     variables = {
-      PAYOUTS_TABLE           = aws_dynamodb_table.rep_payouts[0].name
-      PROCESSED_ORDERS_TABLE  = aws_dynamodb_table.processed_orders[0].name
-      PROCESSED_TTL_SECONDS   = "604800"
+      PAYOUTS_TABLE          = aws_dynamodb_table.rep_payouts[0].name
+      PROCESSED_ORDERS_TABLE = aws_dynamodb_table.processed_orders[0].name
+      PROCESSED_TTL_SECONDS  = "604800"
     }
   }
 
@@ -251,12 +251,12 @@ resource "aws_lambda_function" "payout_consumer" {
 resource "aws_lambda_event_source_mapping" "orders_to_payout_consumer" {
   count = local.streaming_enabled ? 1 : 0
 
-  event_source_arn                   = aws_kinesis_stream.orders[0].arn
-  function_name                      = aws_lambda_function.payout_consumer[0].arn
-  starting_position                  = "LATEST"
-  batch_size                         = 25
-  bisect_batch_on_function_error     = true
-  maximum_retry_attempts             = 3
-  parallelization_factor             = 1
-  maximum_record_age_in_seconds      = 3600
+  event_source_arn               = aws_kinesis_stream.orders[0].arn
+  function_name                  = aws_lambda_function.payout_consumer[0].arn
+  starting_position              = "LATEST"
+  batch_size                     = 25
+  bisect_batch_on_function_error = true
+  maximum_retry_attempts         = 3
+  parallelization_factor         = 1
+  maximum_record_age_in_seconds  = 3600
 }
